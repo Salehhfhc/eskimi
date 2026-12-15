@@ -1059,6 +1059,30 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                                           </div>
                                           <div class="relative inline-flex items-center cursor-pointer">
                                               <input type="checkbox" id="cfg-direct-configs" class="sr-only peer">
+                                      <label class="flex items-center justify-between cursor-pointer bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl mt-3">
+                                          <div>
+                                              <span class="text-sm font-bold text-slate-700 dark:text-slate-300" data-i18n="lbl_fragment">Smart Fragment</span>
+                                              <p class="text-[10px] text-slate-400 mt-0.5">Adds TLS fragmentation params to generated links (per-ISP preset)</p>
+                                          </div>
+                                          <div class="relative inline-flex items-center cursor-pointer">
+                                              <input type="checkbox" id="cfg-fragment-enabled" class="sr-only peer">
+                                              <div class="w-11 h-6 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5 peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:start-[2px] after:bg-[var(--color-surface)] after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--color-primary)]"></div>
+                                          </div>
+                                      </label>
+                                      <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl mt-2">
+                                          <span class="text-[10px] text-slate-400">ISP preset (length,interval)</span>
+                                          <select id="cfg-fragment-isp" class="w-full mt-1 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
+                                              <option value="mci">Hamrah-e-Aval (1-1 / 1-5)</option>
+                                              <option value="irancell">Irancell (1-3 / 1-5)</option>
+                                              <option value="rightel">Rightel (1-1 / 10-20)</option>
+                                              <option value="custom">Custom</option>
+                                          </select>
+                                          <div class="grid grid-cols-2 gap-2 mt-2">
+                                              <input id="cfg-fragment-length" type="text" placeholder="length e.g. 1-1" class="text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
+                                              <input id="cfg-fragment-interval" type="text" placeholder="interval e.g. 1-5" class="text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
+                                          </div>
+                                      </div>
+
                                               <div class="w-11 h-6 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-[var(--color-surface)] after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-500 peer-checked:bg-primary"></div>
                                           </div>
                                       </label>
@@ -1487,6 +1511,11 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                                                <label class="block text-xs font-bold text-slate-500 mb-1" data-i18n="lbl_conn_limit">محدودیت اتصال همزمان</span> <span class="text-[10px] font-normal text-slate-400">(اختیاری)</span></label>
                                                <input type="number" id="add-user-conn-limit" placeholder="Unlimited" data-i18n-placeholder="unlimited" min="1" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm" data-i18n-placeholder="unlimited">
                                                <p class="text-[10px] text-slate-400 mt-1" data-i18n="desc_conn_limit">حداکثر اتصال همزمان از یک IP. خالی = نامحدود.</p>
+                                           </div>
+                                           <div>
+                                               <label class="block text-xs font-bold text-slate-500 mb-1" data-i18n="lbl_reset_days">ریست خودکار حجم (روز)</label>
+                                               <input type="number" id="add-user-reset-days" placeholder="Never" min="1" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary outline-none text-sm">
+                                               <p class="text-[10px] text-slate-400 mt-1" data-i18n="desc_reset_days">هر چند روز مصرف کاربر صفر شود. خالی = هیچ‌وقت.</p>
                                            </div>
                                        </div>
                                    </div>
@@ -3281,7 +3310,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
               const payload = {
                   mode: el('cfg-proto').value, socketPorts: Array.from(el('cfg-port').selectedOptions).map(o=>o.value).join(','), deviceId: el('cfg-uuid').value,
                   apiRoute: el('cfg-path').value, masterKey: el('cfg-pass').value, agent: el('cfg-fp').value,
-                   resolveIp: el('cfg-dns').value, customDns: el('cfg-custom-dns').value ? el('cfg-custom-dns').value : 'https://cloudflare-dns.com/dns-query', cleanIps: el('cfg-ips').value, maintenanceHost: el('cfg-fake') ? el('cfg-fake').value : '', backupRelay: el('cfg-relay').value, customRouting: el('cfg-custom-routing') ? el('cfg-custom-routing').value : '', upstreamUri: el('cfg-upstream') ? el('cfg-upstream').value.trim() : '', nat64Prefix: el('cfg-nat64') ? el('cfg-nat64').value : '', enableDirectConfigs: el('cfg-direct-configs') ? el('cfg-direct-configs').checked : false, syncApiKey: el('cf...ey') ? el('cfg-sync-api-key').value.trim() : '', autoUpdate: el('cfg-auto-update') ? el('cfg-auto-update').checked : false, autoUpdateFormat: document.querySelector('input[name="auto-update-format"]:checked')?.value || 'normal',
+                   resolveIp: el('cfg-dns').value, customDns: el('cfg-custom-dns').value ? el('cfg-custom-dns').value : 'https://cloudflare-dns.com/dns-query', cleanIps: el('cfg-ips').value, maintenanceHost: el('cfg-fake') ? el('cfg-fake').value : '', backupRelay: el('cfg-relay').value, customRouting: el('cfg-custom-routing') ? el('cfg-custom-routing').value : '', upstreamUri: el('cfg-upstream') ? el('cfg-upstream').value.trim() : '', nat64Prefix: el('cfg-nat64') ? el('cfg-nat64').value : '', enableDirectConfigs: el('cfg-direct-configs') ? el('cfg-direct-configs').checked : false, fragmentEnabled: el('cfg-fragment-enabled') ? el('cfg-fragment-enabled').checked : false, fragmentIsp: el('cfg-fragment-isp') ? el('cfg-fragment-isp').value : 'mci', fragmentLength: el('cfg-fragment-length') ? el('cfg-fragment-length').value.trim() : '', fragmentInterval: el('cfg-fragment-interval') ? el('cfg-fragment-interval').value.trim() : '', syncApiKey: el('cf...ey') ? el('cfg-sync-api-key').value.trim() : '', autoUpdate: el('cfg-auto-update') ? el('cfg-auto-update').checked : false, autoUpdateFormat: document.querySelector('input[name="auto-update-format"]:checked')?.value || 'normal',
                    enableOpt1: el('cfg-tfo').checked, enableOpt2: el('cfg-ech').checked,
                    tgToken: el('cfg-tg-token').value, tgChatId: el('cfg-tg-chat').value, tgAdminId: el('cfg-tg-admin').value,
                   cfAccountId: el('cfg-cf-acc').value, cfApiToken: el('cfg-cf-token').value,
@@ -3341,7 +3370,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                       if (conf.isPaused !== undefined) document.getElementById('cfg-pause').checked = conf.isPaused;
                       if (conf.silentAlerts !== undefined) document.getElementById('cfg-silent').checked = conf.silentAlerts;
                       mapId('cfg-nat64', conf.nat64Prefix);
-                      if (conf.enableDirectConfigs !== undefined && document.getElementById('cfg-direct-configs')) document.getElementById('cfg-direct-configs').checked = conf.enableDirectConfigs;
+                      if (conf.enableDirectConfigs !== undefined && document.getElementById('cfg-direct-configs')) document.getElementById('cfg-direct-configs').checked = conf.enableDirectConfigs; if (conf.fragmentEnabled !== undefined && document.getElementById('cfg-fragment-enabled')) document.getElementById('cfg-fragment-enabled').checked = conf.fragmentEnabled; if (conf.fragmentIsp !== undefined && document.getElementById('cfg-fragment-isp')) document.getElementById('cfg-fragment-isp').value = conf.fragmentIsp; if (conf.fragmentLength !== undefined && document.getElementById('cfg-fragment-length')) document.getElementById('cfg-fragment-length').value = conf.fragmentLength; if (conf.fragmentInterval !== undefined && document.getElementById('cfg-fragment-interval')) document.getElementById('cfg-fragment-interval').value = conf.fragmentInterval;
                       if (document.getElementById('cfg-sync-api-key')) document.getElementById('cfg-sync-api-key').value = conf.syncApiKey || '';
                       if (conf.autoUpdate !== undefined && document.getElementById('cfg-auto-update')) {
                           document.getElementById('cfg-auto-update').checked = conf.autoUpdate;
@@ -3477,7 +3506,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                       if (document.getElementById('cfg-fake')) document.getElementById('cfg-fake').value = conf.maintenanceHost || '';
                        document.getElementById('cfg-relay').value = conf.backupRelay || '';
                        if (document.getElementById('cfg-nat64')) document.getElementById('cfg-nat64').value = conf.nat64Prefix || '';
-                       if (document.getElementById('cfg-direct-configs')) document.getElementById('cfg-direct-configs').checked = conf.enableDirectConfigs || false;
+                       if (document.getElementById('cfg-direct-configs')) document.getElementById('cfg-direct-configs').checked = conf.enableDirectConfigs || false; if (document.getElementById('cfg-fragment-enabled')) document.getElementById('cfg-fragment-enabled').checked = conf.fragmentEnabled || false; if (document.getElementById('cfg-fragment-isp')) document.getElementById('cfg-fragment-isp').value = conf.fragmentIsp || 'mci'; if (document.getElementById('cfg-fragment-length')) document.getElementById('cfg-fragment-length').value = conf.fragmentLength || ''; if (document.getElementById('cfg-fragment-interval')) document.getElementById('cfg-fragment-interval').value = conf.fragmentInterval || '';
                        if (document.getElementById('cfg-sync-api-key')) document.getElementById('cfg-sync-api-key').value = conf.syncApiKey || '';
                        if (document.getElementById('cfg-auto-update')) {
                            document.getElementById('cfg-auto-update').checked = conf.autoUpdate || false;
@@ -3622,7 +3651,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                   config: {
                       mode: el('cfg-proto').value, socketPorts: Array.from(el('cfg-port').selectedOptions).map(o=>o.value).join(','), deviceId: el('cfg-uuid').value,
                       apiRoute: el('cfg-path').value, masterKey: el('cfg-pass').value, agent: el('cfg-fp').value,
-                      resolveIp: el('cfg-dns').value, customDns: el('cfg-custom-dns') ? el('cfg-custom-dns').value : 'https://cloudflare-dns.com/dns-query', cleanIps: el('cfg-ips').value, maintenanceHost: el('cfg-fake') ? el('cfg-fake').value : '', backupRelay: el('cfg-relay').value, customRouting: el('cfg-custom-routing') ? el('cfg-custom-routing').value : '', upstreamUri: el('cfg-upstream') ? el('cfg-upstream').value.trim() : '', nat64Prefix: el('cfg-nat64') ? el('cfg-nat64').value : '', enableDirectConfigs: el('cfg-direct-configs') ? el('cfg-direct-configs').checked : false, syncApiKey: el('cfg-sync-api-key') ? el('cfg-sync-api-key').value.trim() : '', autoUpdate: el('cfg-auto-update') ? el('cfg-auto-update').checked : false, autoUpdateFormat: document.querySelector('input[name="auto-update-format"]:checked')?.value || 'normal',
+                      resolveIp: el('cfg-dns').value, customDns: el('cfg-custom-dns') ? el('cfg-custom-dns').value : 'https://cloudflare-dns.com/dns-query', cleanIps: el('cfg-ips').value, maintenanceHost: el('cfg-fake') ? el('cfg-fake').value : '', backupRelay: el('cfg-relay').value, customRouting: el('cfg-custom-routing') ? el('cfg-custom-routing').value : '', upstreamUri: el('cfg-upstream') ? el('cfg-upstream').value.trim() : '', nat64Prefix: el('cfg-nat64') ? el('cfg-nat64').value : '', enableDirectConfigs: el('cfg-direct-configs') ? el('cfg-direct-configs').checked : false, fragmentEnabled: el('cfg-fragment-enabled') ? el('cfg-fragment-enabled').checked : false, fragmentIsp: el('cfg-fragment-isp') ? el('cfg-fragment-isp').value : 'mci', fragmentLength: el('cfg-fragment-length') ? el('cfg-fragment-length').value.trim() : '', fragmentInterval: el('cfg-fragment-interval') ? el('cfg-fragment-interval').value.trim() : '', syncApiKey: el('cfg-sync-api-key') ? el('cfg-sync-api-key').value.trim() : '', autoUpdate: el('cfg-auto-update') ? el('cfg-auto-update').checked : false, autoUpdateFormat: document.querySelector('input[name="auto-update-format"]:checked')?.value || 'normal',
                                             enableOpt1: el('cfg-tfo').checked, enableOpt2: el('cfg-ech').checked,
                                             tgToken: el('cfg-tg-token').value, tgChatId: el('cfg-tg-chat').value, tgAdminId: el('cfg-tg-admin').value,
                                             cfAccountId: el('cfg-cf-acc').value, cfApiToken: el('cfg-cf-token').value,
@@ -4370,6 +4399,8 @@ function buildPortCheckboxes(wrapId, selectedPorts) {
                days = days ? parseInt(days) : null;
                let connLimit = document.getElementById('add-user-conn-limit').value;
                connLimit = connLimit ? parseInt(connLimit) : null;
+               let resetDays = document.getElementById('add-user-reset-days') ? document.getElementById('add-user-reset-days').value : '';
+               resetDays = resetDays ? parseInt(resetDays) : null;
                const userPanelUrl = document.getElementById('add-user-panel-url').value.trim() || null;
                const segAdd = validateSegForm('add');
                if (!segAdd.ok) { showToast(segAdd.err, 'error'); return; }
@@ -4392,6 +4423,7 @@ function buildPortCheckboxes(wrapId, selectedPorts) {
                      userNodes: userNodes,
                      nat64: nat64,
                      connLimit: connLimit,
+                     resetDays: resetDays,
                      userPanelUrl: userPanelUrl,
                      segMode: segAdd.data.segMode,
                      segPackets: segAdd.data.segPackets,

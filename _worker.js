@@ -1,7 +1,7 @@
 import { connect } from "cloudflare:sockets";
 const ESKIMI_REPO_RAW = "https://raw.githubusercontent.com/Salehhfhc/eskimi/refs/heads/main/";
 const ESKIMI_REPO_CDN = "https://cdn.jsdelivr.net/gh/Salehhfhc/eskimi@main/";
-const ESKIMI_ASSET_RE = /^\/(?:ips\.txt|ip6\.txt|dom\.txt|ech-doh\.txt|ech-tcp\.txt|ech-udp\.txt|ech_dns\.txt|ech_dom\.txt|message\.txt|version\.txt|vip-list|ads\.html|ads_desktop\.html|ads_mobile\.html|eskimi-relay\.sh|eskimi-scanner\.txt|(?:proxy|proxy_vip)\/[A-Za-z0-9_]+\.txt)$/;
+const ESKIMI_ASSET_RE = /^\/(?:ips\.txt|ip6\.txt|dom\.txt|ech-doh\.txt|ech-tcp\.txt|ech-udp\.txt|ech_dns\.txt|ech_dom\.txt|message\.txt|version\.txt|vip-list|ads\.html|ads_desktop\.html|ads_mobile\.html|demo\.html|demo-special\.html|eskimi-relay\.sh|eskimi-scanner\.txt|(?:proxy|proxy_vip)\/[A-Za-z0-9_]+\.txt)$/;
 const GLOBAL_TRAFFIC_CACHE = new Map();
 const ACTIVE_CONNECTIONS_COUNT = new Map();
 const GLOBAL_ACTIVE_IPS = new Map();

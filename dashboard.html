@@ -475,6 +475,42 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .animate-fade-in { animation: fadeIn 0.25s ease-out; }
 .animate-slide-down { animation: slideDown 0.25s ease-out; overflow: hidden; }
 .animate-scale-in { animation: scaleIn 0.2s ease-out; }
+
+/* ===== Eskimi Modern UI (3.x) ===== */
+body {
+    background-image:
+        radial-gradient(1100px 460px at 100% -8%, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 62%),
+        radial-gradient(900px 420px at -10% 108%, color-mix(in srgb, var(--color-secondary) 11%, transparent), transparent 62%);
+    background-attachment: fixed;
+}
+[data-accordion] { transition: border-color .2s ease, box-shadow .2s ease; }
+[data-accordion]:hover { border-color: color-mix(in srgb, var(--color-primary) 32%, var(--color-border)) !important; }
+.pr-card { position: relative; border: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent); border-radius: 14px !important; padding: 16px; background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 4%, var(--color-surface)), var(--color-surface)); transition: border-color .2s ease, box-shadow .2s ease; }
+html.dark .pr-card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); border-color: rgba(255,255,255,.08); }
+.pr-card:hover { border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border)); box-shadow: 0 12px 32px -24px color-mix(in srgb, var(--color-primary) 70%, transparent); }
+.pr-card-head { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.pr-ico { width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; background: color-mix(in srgb, var(--color-primary) 14%, transparent); border: 1px solid color-mix(in srgb, var(--color-primary) 26%, transparent); }
+.pr-title { font-size: 13px; font-weight: 800; color: var(--color-text); line-height: 1.5; margin: 0; }
+.pr-sub { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; line-height: 1.7; }
+.pr-label { display: block; font-size: 12px; font-weight: 700; color: var(--color-text); }
+.pr-hint { font-size: 10.5px; color: var(--color-text-muted); line-height: 1.7; }
+.pr-sect-label { font-size: 10.5px; font-weight: 800; color: var(--color-text-muted); margin-bottom: 8px; }
+.pr-inset { margin-top: 14px; padding: 14px; border-radius: 12px !important; background: color-mix(in srgb, var(--color-bg-alt) 55%, transparent); border: 1px dashed color-mix(in srgb, var(--color-border) 90%, transparent); }
+html.dark .pr-inset { background: rgba(255,255,255,.025); border-color: rgba(255,255,255,.09); }
+.pr-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pr-switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+.pr-track { position: relative; display: inline-block; width: 44px; height: 24px; border-radius: 999px !important; background: color-mix(in srgb, var(--color-border) 75%, var(--color-text-muted) 25%); transition: background .2s ease; }
+.pr-track::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 20px; height: 20px; border-radius: 50% !important; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); transition: transform .2s ease; }
+.pr-switch input:checked + .pr-track { background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); }
+.pr-switch input:checked + .pr-track::after { transform: translateX(20px); }
+html[dir="rtl"] .pr-switch input:checked + .pr-track::after { transform: translateX(-20px); }
+.pr-switch input:focus-visible + .pr-track { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.pr-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px !important; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); transition: all .15s ease; user-select: none; }
+.pr-pill:hover { border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border)); color: var(--color-text); }
+.pr-pill:has(input:checked) { background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -12px var(--color-primary); }
+.pr-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px !important; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; background: color-mix(in srgb, var(--color-primary) 12%, transparent); color: var(--color-primary); border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent); flex-shrink: 0; }
+.pr-card .pr-input { width: 100%; padding: 10px 12px; font-size: 12px; line-height: 1.7; border-radius: 10px !important; background: color-mix(in srgb, var(--color-bg-alt) 70%, var(--color-surface)) !important; border: 1px solid var(--color-border) !important; color: var(--color-text) !important; transition: border-color .15s ease, box-shadow .15s ease; }
+.pr-card .pr-input:focus { border-color: var(--color-primary) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent) !important; outline: none !important; }
 </style></head>
   <body class="text-[var(--color-text)] h-[100dvh] flex flex-col md:flex-row overflow-hidden selection:bg-primary selection:text-white transition-colors duration-200 bg-[var(--color-bg)]">
 
@@ -1090,10 +1126,70 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 5.6.7.8#US
 9.10.11.12#France" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary focus:ring-1 outline-none font-mono text-sm resize-none"></textarea>
                                           <p class="text-xs text-slate-400 mt-2" data-i18n="desc_clean_ips">One IP per line. Use <code class="bg-slate-100 dark:bg-slate-800/80 px-1 py-0.5 rounded text-rose-500 font-mono">IP#Name</code> format to tag IPs (e.g. <code class="bg-slate-100 dark:bg-slate-800/80 px-1 py-0.5 rounded text-rose-500 font-mono">1.2.3.4#Germany</code>). Use <code class="bg-slate-100 dark:bg-slate-800/80 px-1 py-0.5 rounded text-rose-500 font-mono">{IP_NAME}</code> in name strategy.</p>
-                                          <button id="btn-resolve-smart-ips" onclick="resolveSmartCleanIps()" class="mt-3 w-full sm:w-auto px-4 py-2.5 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2">
-                                              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                                              Auto-Resolve CDN &amp; Clean IPs
-                                          </button>
+                                          <div class="pr-card mt-4" id="clean-ip-auto-card">
+                                              <div class="pr-card-head">
+                                                  <span class="pr-ico">⚡</span>
+                                                  <div>
+                                                      <h4 class="pr-title" data-i18n="cip_title">آی‌پی تمیز خودکار و پویا</h4>
+                                                      <p class="pr-sub" data-i18n="cip_sub">در هر رفرش، آی‌پی تمیز از مخزن آماده انتخاب و به‌صورت چرخشی در کانفیگ‌ها استفاده می‌شود.</p>
+                                                  </div>
+                                              </div>
+                                              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+                                                  <div class="space-y-1.5">
+                                                      <label class="pr-label" for="cfg-clean-ip-mode" data-i18n="cip_mode">حالت پیدا کردن</label>
+                                                      <select id="cfg-clean-ip-mode" class="pr-input w-full" onchange="syncCleanIpModeUi()">
+                                                          <option value="auto" data-i18n="cip_mode_auto">خودکار (مخزن چرخشی)</option>
+                                                          <option value="dynamic" data-i18n="cip_mode_dynamic">پویا (DoH + مخزن)</option>
+                                                          <option value="manual" data-i18n="cip_mode_manual">فقط دستی</option>
+                                                      </select>
+                                                  </div>
+                                                  <div class="space-y-1.5">
+                                                      <label class="pr-label" for="cfg-clean-ip-count" data-i18n="cip_count">تعداد در هر رفرش</label>
+                                                      <input id="cfg-clean-ip-count" type="number" min="1" max="200" value="15" dir="ltr" class="pr-input w-full font-mono">
+                                                  </div>
+                                                  <div class="space-y-1.5">
+                                                      <label class="pr-label" for="cfg-clean-ip-refresh" data-i18n="cip_refresh">به‌روزرسانی مخزن</label>
+                                                      <select id="cfg-clean-ip-refresh" class="pr-input w-full">
+                                                          <option value="15" data-i18n="cip_min_15">هر ۱۵ دقیقه</option>
+                                                          <option value="60" selected data-i18n="cip_min_60">هر ۶۰ دقیقه</option>
+                                                          <option value="180" data-i18n="cip_min_180">هر ۳ ساعت</option>
+                                                          <option value="360" data-i18n="cip_min_360">هر ۶ ساعت</option>
+                                                      </select>
+                                                  </div>
+                                              </div>
+                                              <div class="mt-3">
+                                                  <p class="pr-sect-label" data-i18n="cip_types">نوع آی‌پی</p>
+                                                  <div class="flex flex-wrap gap-2">
+                                                      <label class="pr-pill"><input type="checkbox" id="cfg-clean-ip-type-ipv4" class="sr-only" checked onchange="syncCleanIpTypes(true)"><span>IPv4</span></label>
+                                                      <label class="pr-pill"><input type="checkbox" id="cfg-clean-ip-type-ipv6" class="sr-only" checked onchange="syncCleanIpTypes(true)"><span>IPv6</span></label>
+                                                      <label class="pr-pill"><input type="checkbox" id="cfg-clean-ip-type-domain" class="sr-only" checked onchange="syncCleanIpTypes(true)"><span data-i18n="cip_type_domain">دامنه</span></label>
+                                                  </div>
+                                                  <input type="hidden" id="cfg-clean-ip-types" value="ipv4,ipv6,domain">
+                                              </div>
+                                              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                                                  <div class="space-y-1.5">
+                                                      <label class="pr-label" for="cfg-clean-ip-sources" data-i18n="cip_sources">مخزن سفارشی (اختیاری)</label>
+                                                      <textarea id="cfg-clean-ip-sources" rows="2" dir="ltr" data-i18n-placeholder="cip_sources_ph" placeholder="https://example.com/ips.txt" class="pr-input w-full font-mono text-xs"></textarea>
+                                                      <p class="pr-hint" data-i18n="cip_sources_hint">خالی = مخزن پیش‌فرض Z-E-U-S. هر خط یک آدرس فایل یا پوشه مخزن.</p>
+                                                  </div>
+                                                  <div class="space-y-1.5">
+                                                      <label class="pr-label" for="cfg-clean-ip-domains" data-i18n="cip_domains">دامنه‌های پویا (اختیاری)</label>
+                                                      <textarea id="cfg-clean-ip-domains" rows="2" dir="ltr" data-i18n-placeholder="cip_domains_ph" placeholder="speedtest.net, chatgpt.com" class="pr-input w-full font-mono text-xs"></textarea>
+                                                      <p class="pr-hint" data-i18n="cip_domains_hint">در حالت پویا، IP این دامنه‌ها از DoH خوانده و به مخزن اضافه می‌شود.</p>
+                                                  </div>
+                                              </div>
+                                              <div class="flex flex-wrap items-center gap-2 mt-4">
+                                                  <button id="btn-resolve-smart-ips" onclick="resolveSmartCleanIps()" class="px-4 py-2.5 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-sm">
+                                                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                                      <span data-i18n="cip_find_btn">پیدا کردن آی‌پی تمیز</span>
+                                                  </button>
+                                                  <button id="btn-scan-clean-ips" onclick="scanCleanIps()" class="px-4 py-2.5 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/25 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2">
+                                                      <span>🩺</span><span data-i18n="cip_scan_btn">اسکن سلامت</span>
+                                                  </button>
+                                                  <span id="clean-ip-status" class="pr-hint"></span>
+                                              </div>
+                                              <p id="clean-ip-mode-hint" class="pr-hint mt-3" data-i18n="cip_hint_auto">در حالت خودکار، هر رفرش چند آی‌پی تمیز تصادفی از مخزن انتخاب می‌کند و آی‌پی‌های سالم را اول می‌گذارد. خالی بودن کادر بالا یعنی کاملاً خودکار.</p>
+                                          </div>
                                       </div>
                                       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                           <div class="space-y-1">
@@ -1116,7 +1212,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
                           </div>
 
                           <!-- Section: Proxy & Relay -->
-                          <div class="bg-[var(--color-surface)]  rounded-2xl border border-slate-200 dark:border-darkborder overflow-hidden" data-accordion="">
+                          <div class="bg-[var(--color-surface)] rounded-2xl border border-slate-200 dark:border-darkborder overflow-hidden" data-accordion="">
                               <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between px-5 py-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
                                   <div class="flex items-center gap-3">
                                       <span class="text-lg">🔗</span>
@@ -1125,74 +1221,152 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
                                   <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-200 accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                               </button>
                               <div data-accordion-content="" class="transition-all duration-300" style="max-height:0;overflow:hidden;visibility:hidden">
-                                  <div class="space-y-4 px-5 pb-5 pt-1">
-                                      <div class="space-y-1">
-                                          <label class="block text-sm font-bold text-slate-600 dark:text-slate-300" data-i18n="lbl_relay">Proxy IPs (Comma/Newline separated)</label>
-                                          <textarea id="cfg-relay" rows="3" placeholder="104.20.0.1
-proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary focus:ring-1 outline-none font-mono text-sm resize-none"></textarea>
-                                      </div>
-                                      <div class="space-y-1">
-                                          <label class="block text-sm font-bold text-slate-600 dark:text-slate-300" data-i18n="lbl_nat64">NAT64 Prefix</label>
-                                          <textarea id="cfg-nat64" rows="2" placeholder="64:ff9b::/96
-2001:db8:64::/96" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-darkborder bg-slate-50 dark:bg-slate-800 focus:border-primary focus:ring-1 outline-none font-mono text-sm resize-none"></textarea>
-                                          <p class="text-xs text-slate-400 mt-1" data-i18n="desc_nat64">Optional. Converts IPv4 Proxy IPs to NAT64 IPv6 addresses. Supports multiple prefixes (one per line).</p>
-                                      </div>
-                                      <label class="flex items-center justify-between cursor-pointer bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl">
-                                          <div>
-                                              <span class="text-sm font-bold text-slate-700 dark:text-slate-300" data-i18n="lbl_direct_configs">Include Direct Configs</span>
-                                              <p class="text-[10px] text-slate-400 mt-0.5">Generate configs without Proxy IP alongside relay configs</p>
-                                          </div>
-                                          <div class="relative inline-flex items-center cursor-pointer">
-                                              <input type="checkbox" id="cfg-direct-configs" class="sr-only peer">
-                                      <label class="flex items-center justify-between cursor-pointer bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl mt-3">
-                                          <div>
-                                              <span class="text-sm font-bold text-slate-700 dark:text-slate-300" data-i18n="lbl_fragment">Smart Fragment</span>
-                                              <p class="text-[10px] text-slate-400 mt-0.5">Adds TLS fragmentation params to generated links (per-ISP preset)</p>
-                                          </div>
-                                          <div class="relative inline-flex items-center cursor-pointer">
-                                              <input type="checkbox" id="cfg-fragment-enabled" class="sr-only peer">
-                                              <div class="w-11 h-6 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5 peer-checked:after:border-white after:content-[\'\'] after:absolute after:top-[2px] after:start-[2px] after:bg-[var(--color-surface)] after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--color-primary)]"></div>
-                                          </div>
-                                      </label>
-                                      <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl mt-2">
-                                          <span class="text-[10px] text-slate-400">ISP preset (length,interval)</span>
-                                          <select id="cfg-fragment-isp" class="w-full mt-1 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
-                                              <option value="mci">Hamrah-e-Aval (10-30 / 2-5)</option>
-                                              <option value="irancell">Irancell (100-200 / 5-10)</option>
-                                              <option value="rightel">Rightel (50-100 / 2-5)</option>
-                                              <option value="tci">TCI / Landline (50-200 / 1-3)</option>
-                                              <option value="gaming">Low Ping / Gaming (200-3000 / 1-2)</option>
-                                              <option value="custom">Custom</option>
-                                          </select>
-                                          <div class="grid grid-cols-2 gap-2 mt-2">
-                                              <input id="cfg-fragment-length" type="text" placeholder="length e.g. 1-1" class="text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
-                                              <input id="cfg-fragment-interval" type="text" placeholder="interval e.g. 1-5" class="text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
-                                          </div>
-                                          <div class="mt-3 space-y-2">
-                                              <label class="block text-[10px] font-bold text-slate-500">Advanced Fragment JSON (Patterniha / fm)</label>
-                                              <textarea id="cfg-patterniha-frag" rows="2" dir="ltr" placeholder='{"tcp":[{"type":"fragment","settings":{"packets":"tlshello","lengths":["0","104","1"],"delays":["0"],"maxSplit":"0"}}]}' class="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2 font-mono"></textarea>
-                                              <div class="grid grid-cols-2 gap-2">
-                                                  <input id="cfg-cs" type="text" dir="ltr" placeholder="Cipher suites (TLS_AES_...:...)" class="text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
-                                                  <input id="cfg-tls-mask" type="text" dir="ltr" placeholder="TLS mask / custom SNI (optional)" class="text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
+                                  <div class="space-y-4 px-4 sm:px-5 pb-5 pt-1">
+
+                                      <!-- Group A: relay endpoints -->
+                                      <div class="pr-card">
+                                          <div class="pr-card-head">
+                                              <span class="pr-ico">🌐</span>
+                                              <div>
+                                                  <h4 class="pr-title" data-i18n="pr_relay_title">رله و پروکسی</h4>
+                                                  <p class="pr-sub" data-i18n="pr_relay_sub">آی‌پی جایگزین برای عبور از فیلترینگ و تبدیل خودکار نشانی‌ها به IPv6</p>
                                               </div>
-                                              <label class="block text-[10px] font-bold text-slate-500">ECH Domains (comma separated, resolved via DoH)</label>
-                                              <input id="cfg-ech-domains" type="text" dir="ltr" placeholder="cloudflare-ech.com,crypto.cloudflare.com" class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
-                                              <label class="block text-[10px] font-bold text-slate-500">Custom ECH Config (optional)</label>
-                                              <input id="cfg-ech-config" type="text" dir="ltr" placeholder="AEX+..." class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
-                                              <label class="block text-[10px] font-bold text-slate-500">Worker Region (Smart Placement)</label>
-                                              <input id="cfg-worker-region" type="text" dir="ltr" placeholder="smart | off | aws:us-east-1 | gcp:asia-east1" class="w-full text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-[var(--color-surface)] p-2">
-                                              <p class="text-[10px] text-slate-400">Region changes need cfAccountId + cfApiToken + cfWorkerName.</p>
+                                          </div>
+                                          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                                              <div class="space-y-1.5">
+                                                  <label class="pr-label" for="cfg-relay" data-i18n="lbl_relay">آی‌پی جایگزین (کمکی)</label>
+                                                  <textarea id="cfg-relay" rows="3" dir="ltr" placeholder="104.20.0.1&#10;proxyip.cmliussss.net" class="pr-input w-full font-mono text-xs"></textarea>
+                                                  <p class="pr-hint" data-i18n="pr_relay_hint">هر خط یک آی‌پی یا دامنه. اگر پروکسی اختصاصی نداشته باشی، ترافیک از این‌ها رد می‌شود.</p>
+                                              </div>
+                                              <div class="space-y-1.5">
+                                                  <label class="pr-label" for="cfg-nat64" data-i18n="lbl_nat64">پیشوند NAT64</label>
+                                                  <textarea id="cfg-nat64" rows="3" dir="ltr" placeholder="64:ff9b::/96&#10;2001:db8:64::/96" class="pr-input w-full font-mono text-xs"></textarea>
+                                                  <p class="pr-hint" data-i18n="desc_nat64">اختیاری. آی‌پی‌های پروکسی IPv4 را به آدرس‌های NAT64 IPv6 تبدیل می‌کند. چند پیشوند پشتیبانی می‌شود.</p>
+                                              </div>
                                           </div>
                                       </div>
 
-                                              <div class="w-11 h-6 bg-slate-300 dark:bg-slate-600 rounded-full peer peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-[var(--color-surface)] after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-500 peer-checked:bg-primary"></div>
+                                      <!-- Group B: smart fragment -->
+                                      <div class="pr-card">
+                                          <div class="pr-row">
+                                              <div class="pr-card-head">
+                                                  <span class="pr-ico">🧩</span>
+                                                  <div>
+                                                      <h4 class="pr-title" data-i18n="lbl_fragment">قطعه هوشمند TLS</h4>
+                                                      <p class="pr-sub" data-i18n="pr_frag_sub">دستور کار دست‌دادن TLS را تکه‌تکه می‌کند تا فیلتر SNI دور زده شود.</p>
+                                                  </div>
+                                              </div>
+                                              <label class="pr-switch" title="Smart Fragment">
+                                                  <input type="checkbox" id="cfg-fragment-enabled" class="sr-only peer">
+                                                  <span class="pr-track"></span>
+                                              </label>
                                           </div>
+
+                                          <div class="pr-inset">
+                                              <p class="pr-sect-label" data-i18n="pr_isp_preset">پیش‌تنظیم اپراتور (طول / بازه)</p>
+                                              <div class="flex flex-wrap gap-2" id="frag-preset-pills">
+                                                  <label class="pr-pill"><input type="radio" name="frag-pill" value="mci" class="sr-only" onchange="setFragIsp('mci')" checked><span data-i18n="pr_preset_mci">همراه اول</span></label>
+                                                  <label class="pr-pill"><input type="radio" name="frag-pill" value="irancell" class="sr-only" onchange="setFragIsp('irancell')"><span data-i18n="pr_preset_irancell">ایرانسل</span></label>
+                                                  <label class="pr-pill"><input type="radio" name="frag-pill" value="rightel" class="sr-only" onchange="setFragIsp('rightel')"><span data-i18n="pr_preset_rightel">رایتل</span></label>
+                                                  <label class="pr-pill"><input type="radio" name="frag-pill" value="tci" class="sr-only" onchange="setFragIsp('tci')"><span data-i18n="pr_preset_tci">مخابرات</span></label>
+                                                  <label class="pr-pill"><input type="radio" name="frag-pill" value="gaming" class="sr-only" onchange="setFragIsp('gaming')"><span data-i18n="pr_preset_gaming">گیمینگ</span></label>
+                                                  <label class="pr-pill"><input type="radio" name="frag-pill" value="custom" class="sr-only" onchange="setFragIsp('custom')"><span data-i18n="pr_preset_custom">دستی</span></label>
+                                              </div>
+                                              <input type="hidden" id="cfg-fragment-isp" value="mci">
+                                              <div class="grid grid-cols-2 gap-3 mt-3">
+                                                  <div class="space-y-1.5">
+                                                      <label class="pr-label" for="cfg-fragment-length" data-i18n="pr_length">طول قطعه (Length)</label>
+                                                      <input id="cfg-fragment-length" type="text" dir="ltr" placeholder="10-30" class="pr-input w-full font-mono text-xs">
+                                                  </div>
+                                                  <div class="space-y-1.5">
+                                                      <label class="pr-label" for="cfg-fragment-interval" data-i18n="pr_interval">بازه زمانی (Interval)</label>
+                                                      <input id="cfg-fragment-interval" type="text" dir="ltr" placeholder="2-5" class="pr-input w-full font-mono text-xs">
+                                                  </div>
+                                              </div>
+                                              <p class="pr-hint mt-2" data-i18n="pr_frag_apply">در لینک‌های VLESS/Trojan، ساب sing-box و کانفیگ Xray اعمال می‌شود.</p>
+                                          </div>
+                                      </div>
+
+                                      <!-- Group C: advanced TLS -->
+                                      <div class="pr-card">
+                                          <div class="pr-card-head">
+                                              <span class="pr-ico">🛡️</span>
+                                              <div>
+                                                  <h4 class="pr-title" data-i18n="pr_tls_title">تنظیمات پیشرفته TLS</h4>
+                                                  <p class="pr-sub" data-i18n="pr_tls_sub">قطعه JSON پیشرفته، رمزنگاری ECH، رمزهای TLS و منطقه اجرای ورکر</p>
+                                              </div>
+                                          </div>
+                                          <div class="space-y-4 mt-4">
+                                              <div class="space-y-1.5">
+                                                  <label class="pr-label" for="cfg-patterniha-frag" data-i18n="pr_pattern_label">قطعه JSON پیشرفته (Patterniha / fm)</label>
+                                                  <textarea id="cfg-patterniha-frag" rows="3" dir="ltr" placeholder='{"tcp":[{"type":"fragment","settings":{"packets":"tlshello","lengths":["0","104","1"],"delays":["0"],"maxSplit":"0"}}]}' class="pr-input w-full font-mono text-xs"></textarea>
+                                                  <p class="pr-hint" data-i18n="pr_pattern_hint">اگر پر باشد، جای تنظیم بالا را می‌گیرد. در لینک‌ها، sing-box و Xray هم اعمال می‌شود.</p>
+                                              </div>
+
+                                              <div class="border-t border-[var(--color-border)] pt-4">
+                                                  <div class="flex items-center gap-2 mb-3">
+                                                      <span class="pr-badge" data-i18n="pr_badge_tls">TLS / ECH</span>
+                                                      <span class="pr-hint" data-i18n="pr_tls_apply">در لینک‌ها، sing-box و Xray اعمال می‌شود؛ Clash فقط ECH را پشتیبانی می‌کند.</span>
+                                                  </div>
+                                                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                      <div class="space-y-1.5">
+                                                          <label class="pr-label" for="cfg-ech-domains" data-i18n="pr_ech_domains">دامنه‌های ECH</label>
+                                                          <input id="cfg-ech-domains" type="text" dir="ltr" placeholder="cloudflare-ech.com,crypto.cloudflare.com" class="pr-input w-full font-mono text-xs">
+                                                          <p class="pr-hint" data-i18n="pr_ech_hint">با کاما جدا کن. رکورد HTTPS از DoH خوانده می‌شود.</p>
+                                                      </div>
+                                                      <div class="space-y-1.5">
+                                                          <label class="pr-label" for="cfg-ech-config" data-i18n="pr_ech_custom">کانفیگ ECH سفارشی (اختیاری)</label>
+                                                          <input id="cfg-ech-config" type="text" dir="ltr" placeholder="AEX+DQ..." class="pr-input w-full font-mono text-xs">
+                                                          <p class="pr-hint" data-i18n="pr_ech_custom_hint">مقدار Base64 آماده. اگر خالی باشد از دامنه‌های بالا خوانده می‌شود.</p>
+                                                      </div>
+                                                      <div class="space-y-1.5">
+                                                          <label class="pr-label" for="cfg-cs" data-i18n="pr_cs_label">رمزهای TLS (Cipher Suites)</label>
+                                                          <input id="cfg-cs" type="text" dir="ltr" placeholder="TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384" class="pr-input w-full font-mono text-xs">
+                                                          <p class="pr-hint" data-i18n="pr_cs_hint">با دو نقطه جدا کن. برای sing-box و Xray و لینک‌ها.</p>
+                                                      </div>
+                                                      <div class="space-y-1.5">
+                                                          <label class="pr-label" for="cfg-tls-mask" data-i18n="pr_mask_label">ماسک TLS / SNI سفارشی</label>
+                                                          <input id="cfg-tls-mask" type="text" dir="ltr" placeholder="cover.example.com" class="pr-input w-full font-mono text-xs">
+                                                          <p class="pr-hint" data-i18n="pr_mask_hint">فقط در لینک‌ها (پارامتر mask) اعمال می‌شود.</p>
+                                                      </div>
+                                                  </div>
+                                              </div>
+
+                                              <div class="border-t border-[var(--color-border)] pt-4 space-y-1.5">
+                                                  <label class="pr-label" for="cfg-worker-region" data-i18n="pr_region_label">منطقه اجرای ورکر (Smart Placement)</label>
+                                                  <input id="cfg-worker-region" type="text" dir="ltr" list="worker-region-list" placeholder="smart | off | aws:us-east-1 | gcp:asia-east1" class="pr-input w-full font-mono text-xs">
+                                                  <datalist id="worker-region-list">
+                                                      <option value="smart"></option>
+                                                      <option value="off"></option>
+                                                      <option value="aws:us-east-1"></option>
+                                                      <option value="aws:eu-central-1"></option>
+                                                      <option value="gcp:asia-east1"></option>
+                                                      <option value="gcp:me-central1"></option>
+                                                  </datalist>
+                                                  <p class="pr-hint" data-i18n="pr_region_hint">نیاز به cfAccountId + cfApiToken + cfWorkerName دارد. smart = جای‌گذاری هوشمند.</p>
+                                              </div>
+                                          </div>
+                                      </div>
+
+                                      <!-- Group D: direct configs -->
+                                      <label class="pr-card pr-row cursor-pointer" for="cfg-direct-configs">
+                                          <div class="pr-card-head">
+                                              <span class="pr-ico">⚡</span>
+                                              <div>
+                                                  <h4 class="pr-title" data-i18n="lbl_direct_configs">شامل کانفیگ‌های مستقیم</h4>
+                                                  <p class="pr-sub" data-i18n="desc_direct_configs">تولید کانفیگ‌های بدون آی‌پی پروکسی در کنار کانفیگ‌های رله</p>
+                                              </div>
+                                          </div>
+                                          <span class="pr-switch">
+                                              <input type="checkbox" id="cfg-direct-configs" class="sr-only peer">
+                                              <span class="pr-track"></span>
+                                          </span>
                                       </label>
+
                                   </div>
                               </div>
                           </div>
 
-                          
                           <!-- Section: Custom Routing -->
                           <div class="bg-[var(--color-surface)]  rounded-2xl border border-slate-200 dark:border-darkborder overflow-hidden" data-accordion="">
                               <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between px-5 py-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
@@ -2383,6 +2557,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                   lbl_proto: "Primary Display Mode", lbl_port: "Data Port", lbl_id: "Device UUID (Empty=Auto)",
                   lbl_path: "API Route (Hidden Path)", lbl_pass: "Master Key", lbl_fp: "TLS Signature", lbl_dns: "Resolver IP",
                   lbl_clean_ips: "Clean IPs (Multi-Generator)", ph_clean_ips: "1.1.1.1, 2.2.2.2", desc_clean_ips: "Separate IPs by comma or new line. The Sync URL will multiply configs for all IPs.",
+                  cip_title: "Auto & Dynamic Clean IPs", cip_sub: "Each refresh picks clean IPs from a pre-scanned pool and rotates them in configs.", cip_mode: "Finder mode", cip_mode_auto: "Auto (rotating pool)", cip_mode_dynamic: "Dynamic (DoH + pool)", cip_mode_manual: "Manual only", cip_count: "IPs per refresh", cip_refresh: "Pool refresh", cip_min_15: "Every 15 min", cip_min_60: "Every 60 min", cip_min_180: "Every 3 hours", cip_min_360: "Every 6 hours", cip_types: "Address types", cip_type_domain: "Domain", cip_sources: "Custom pool sources (optional)", cip_sources_ph: "https://example.com/ips.txt", cip_sources_hint: "Empty = Z-E-U-S default pool. One file URL or pool base URL per line.", cip_domains: "Dynamic domains (optional)", cip_domains_ph: "speedtest.net, chatgpt.com", cip_domains_hint: "In dynamic mode, IPs of these domains are read from DoH and added to the pool.", cip_find_btn: "Find Clean IPs", cip_scan_btn: "Health scan", cip_hint_auto: "In auto mode, each config refresh picks random clean IPs from the pool and prefers healthy ones. Empty IP box = fully automatic.", cip_hint_dynamic: "In dynamic mode, fresh Cloudflare IPs are resolved from domain names via DoH, then mixed with the pool and rotated.", cip_hint_manual: "In manual mode, only the IPs in the box above are used.", cip_finding: "Fetching clean IPs...", cip_scanning: "Scanning health...", cip_found: "Loaded {n} clean IPs.", cip_scan_done: "Scan done: {ok}/{total} healthy.", cip_no_result: "No clean IP found. Try again or check the source.", cip_no_ips: "Add some IPs first.", cip_failed: "Clean IP finder failed: ", cip_status_pool: "Pool: {v4} IPv4, {v6} IPv6, {dom} domains",
                   lbl_fake: "Maintenance Hosts (Camouflage)", lbl_relay: "Backup Relay IP", lbl_tfo: "TCP Fast Open", lbl_ech: "Secure Hello (ECH)",
                   lbl_fake_configs: "Subscription Fake Entries", desc_fake_configs: "Customize info entries shown in subscription profiles. Use {usage} and {expiry} for dynamic values.", btn_add_entry: "Add Entry",                   lbl_tg_token: "Telegram Bot Token", lbl_tg_chat: "Telegram Chat ID", lbl_tg_admin: "Authorized Telegram Admin ID", desc_tg_admin: "Only this Telegram User ID can manage the panel via bot. Leave empty to use Chat ID.", desc_tg_bot: "Set these values to receive login alerts via Telegram.",
                   lbl_cf_acc: "Cloudflare Account ID", lbl_cf_token: "Cloudflare API Token", desc_cf_api: "Optional: Monitor Worker daily usage limit (100k/day). Requires Account Analytics read permission.",
@@ -2435,6 +2610,22 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                     format_obfuscated: "Obfuscated (UTF-8 + XOR)",
                      btn_redeploy_force: "Force Redeploy / Switch Format",
                     adv_network_dns: "Network & DNS", adv_proxy_relay: "Proxy & Relay", adv_subscription: "Subscription",
+                    pr_relay_title: "Relay & Proxy", pr_relay_sub: "Fallback IPs to bypass filtering and auto-convert addresses to IPv6",
+                    pr_relay_hint: "One IP or domain per line. Used when a user has no private proxy IP.",
+                    lbl_fragment: "Smart Fragment", pr_frag_sub: "Splits the TLS handshake into small pieces to bypass SNI filtering.",
+                    pr_isp_preset: "ISP preset (length / interval)", pr_length: "Fragment length", pr_interval: "Interval",
+                    pr_preset_mci: "Hamrah-e-Aval", pr_preset_irancell: "Irancell", pr_preset_rightel: "Rightel", pr_preset_tci: "TCI", pr_preset_gaming: "Gaming", pr_preset_custom: "Custom",
+                    pr_frag_apply: "Applied to VLESS/Trojan links, sing-box subscription and Xray config.",
+                    pr_tls_title: "Advanced TLS", pr_tls_sub: "Advanced JSON fragment, ECH encryption, TLS cipher suites and Worker region",
+                    pr_pattern_label: "Advanced Fragment JSON (Patterniha / fm)",
+                    pr_pattern_hint: "When set, it overrides the fragment preset above. Applied to links, sing-box and Xray too.",
+                    pr_badge_tls: "TLS / ECH", pr_tls_apply: "Applied to links, sing-box and Xray; Clash supports ECH only.",
+                    pr_ech_domains: "ECH domains", pr_ech_hint: "Comma separated. HTTPS record is read via DoH.",
+                    pr_ech_custom: "Custom ECH config (optional)", pr_ech_custom_hint: "Ready Base64 value. If empty, it is read from the domains above.",
+                    pr_cs_label: "TLS cipher suites", pr_cs_hint: "Separate names with a colon. For links, sing-box and Xray.",
+                    pr_mask_label: "TLS mask / custom SNI", pr_mask_hint: "Applied to links only (mask parameter).",
+                    pr_region_label: "Worker region (Smart Placement)", pr_region_hint: "Requires cfAccountId + cfApiToken + cfWorkerName. smart = smart placement.",
+
                     adv_upstream_title: "Upstream VLESS", adv_upstream_badge: "Sing-Box / Clash",
                     adv_upstream_desc1: "<strong>What does this do?</strong><br>It lets you use a free VLESS server (from sites like RaceVPN or SSHMax) so all your traffic goes through that server. Your exit IP becomes the server's IP.",
                     adv_upstream_desc2: "<strong>Why is it useful?</strong><br>Sometimes you need an IP from a specific country (like Germany or USA) but don't want to buy a server. This lets you use that country's IP for free.",
@@ -2484,6 +2675,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                   lbl_proto: "پروتکل نمایش مستقیم", lbl_port: "پورت داده", lbl_id: "شناسه یکتا (خالی=خودکار)",
                   lbl_path: "مسیر مخفی آی‌پی‌آی", lbl_pass: "کلید اصلی", lbl_fp: "امضای امنیتی", lbl_dns: "آی‌پی تحلیلگر",
                   lbl_clean_ips: "آی‌پی‌های تمیز (مولد چندگانه)", ph_clean_ips: "1.1.1.1, 2.2.2.2", desc_clean_ips: "آی‌پی ها را با کاما یا خط جدید جدا کنید. لینک ساب برای همه ترکیب می‌سازد.",
+                  cip_title: "آی‌پی تمیز خودکار و پویا", cip_sub: "در هر رفرش، آی‌پی تمیز از مخزن آماده انتخاب و به‌صورت چرخشی در کانفیگ‌ها استفاده می‌شود.", cip_mode: "حالت پیدا کردن", cip_mode_auto: "خودکار (مخزن چرخشی)", cip_mode_dynamic: "پویا (DoH + مخزن)", cip_mode_manual: "فقط دستی", cip_count: "تعداد در هر رفرش", cip_refresh: "به‌روزرسانی مخزن", cip_min_15: "هر ۱۵ دقیقه", cip_min_60: "هر ۶۰ دقیقه", cip_min_180: "هر ۳ ساعت", cip_min_360: "هر ۶ ساعت", cip_types: "نوع آی‌پی", cip_type_domain: "دامنه", cip_sources: "مخزن سفارشی (اختیاری)", cip_sources_ph: "https://example.com/ips.txt", cip_sources_hint: "خالی = مخزن پیش‌فرض Z-E-U-S. هر خط یک آدرس فایل یا پوشه مخزن.", cip_domains: "دامنه‌های پویا (اختیاری)", cip_domains_ph: "speedtest.net, chatgpt.com", cip_domains_hint: "در حالت پویا، IP این دامنه‌ها از DoH خوانده و به مخزن اضافه می‌شود.", cip_find_btn: "پیدا کردن آی‌پی تمیز", cip_scan_btn: "اسکن سلامت", cip_hint_auto: "در حالت خودکار، هر رفرش چند آی‌پی تمیز تصادفی از مخزن انتخاب می‌کند و آی‌پی‌های سالم را اول می‌گذارد. خالی بودن کادر بالا یعنی کاملاً خودکار.", cip_hint_dynamic: "در حالت پویا، آی‌پی تازه کلودفلر از دامنه‌ها با DoH خوانده و با مخزن ترکیب و چرخشی استفاده می‌شود.", cip_hint_manual: "در حالت دستی، فقط آی‌پی‌های کادر بالا استفاده می‌شوند.", cip_finding: "در حال دریافت آی‌پی تمیز...", cip_scanning: "در حال اسکن سلامت...", cip_found: "{n} آی‌پی تمیز بارگذاری شد.", cip_scan_done: "اسکن تمام شد: {ok} از {total} سالم.", cip_no_result: "آی‌پی تمیزی پیدا نشد. دوباره تلاش کن یا مخزن را بررسی کن.", cip_no_ips: "اول چند آی‌پی وارد کن.", cip_failed: "خطا در پیدا کردن آی‌پی تمیز: ", cip_status_pool: "مخزن: {v4} IPv4، {v6} IPv6، {dom} دامنه",
                   lbl_fake: "سایت‌های استتار (حالت مخفی)", lbl_relay: "آی‌پی جایگزین (کمکی)", lbl_tfo: "اتصال سریع", lbl_ech: "سلام امن",
                   lbl_fake_configs: "ورودی‌های اطلاعاتی اشتراک", desc_fake_configs: "متن نمایشی ورودی‌ها در پروفایل اشتراک را سفارشی کنید. از {usage} و {expiry} برای مقادیر پویا استفاده کنید.", btn_add_entry: "افزودن ورودی", lbl_tg_token: "توکن ربات تلگرام", lbl_tg_chat: "شناسه عددی تلگرام", lbl_tg_admin: "شناسه مدیر تلگرام", desc_tg_admin: "فقط این شناسه کاربری تلگرام می‌تواند پنل را از طریق ربات مدیریت کند. خالی بگذارید برای استفاده از شناسه چت.", desc_tg_bot: "با تنظیم این مقادیر، جزئیات ورود به پنل به تلگرام ارسال می‌شود.",
                   lbl_cf_acc: "شناسه اکانت ابری", lbl_cf_token: "توکن دسترسی کاربری", desc_cf_api: "اختیاری: برای نمایش میزان مصرف روزانه کارگر از صد هزار درخواست رایگان در پیام‌های تلگرام.",
@@ -2508,6 +2700,22 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                     format_obfuscated: "مبهم‌سازی شده (UTF-8 + XOR)",
                     btn_redeploy_force: "تفویض مجدد / تغییر قالب پنل",
                     adv_network_dns: "شبکه و DNS", adv_proxy_relay: "پروکسی و رله", adv_subscription: "اشتراک",
+                    pr_relay_title: "رله و پروکسی", pr_relay_sub: "آی‌پی جایگزین برای عبور از فیلترینگ و تبدیل خودکار نشانی‌ها به IPv6",
+                    pr_relay_hint: "هر خط یک آی‌پی یا دامنه. اگر پروکسی اختصاصی نداشته باشی، ترافیک از این‌ها رد می‌شود.",
+                    lbl_fragment: "قطعه هوشمند TLS", pr_frag_sub: "دستور کار دست‌دادن TLS را تکه‌تکه می‌کند تا فیلتر SNI دور زده شود.",
+                    pr_isp_preset: "پیش‌تنظیم اپراتور (طول / بازه)", pr_length: "طول قطعه (Length)", pr_interval: "بازه زمانی (Interval)",
+                    pr_preset_mci: "همراه اول", pr_preset_irancell: "ایرانسل", pr_preset_rightel: "رایتل", pr_preset_tci: "مخابرات", pr_preset_gaming: "گیمینگ", pr_preset_custom: "دستی",
+                    pr_frag_apply: "در لینک‌های VLESS/Trojan، ساب sing-box و کانفیگ Xray اعمال می‌شود.",
+                    pr_tls_title: "تنظیمات پیشرفته TLS", pr_tls_sub: "قطعه JSON پیشرفته، رمزنگاری ECH، رمزهای TLS و منطقه اجرای ورکر",
+                    pr_pattern_label: "قطعه JSON پیشرفته (Patterniha / fm)",
+                    pr_pattern_hint: "اگر پر باشد، جای تنظیم بالا را می‌گیرد. در لینک‌ها، sing-box و Xray هم اعمال می‌شود.",
+                    pr_badge_tls: "TLS / ECH", pr_tls_apply: "در لینک‌ها، sing-box و Xray اعمال می‌شود؛ Clash فقط ECH را پشتیبانی می‌کند.",
+                    pr_ech_domains: "دامنه‌های ECH", pr_ech_hint: "با کاما جدا کن. رکورد HTTPS از DoH خوانده می‌شود.",
+                    pr_ech_custom: "کانفیگ ECH سفارشی (اختیاری)", pr_ech_custom_hint: "مقدار Base64 آماده. اگر خالی باشد از دامنه‌های بالا خوانده می‌شود.",
+                    pr_cs_label: "رمزهای TLS (Cipher Suites)", pr_cs_hint: "با دو نقطه جدا کن. برای sing-box و Xray و لینک‌ها.",
+                    pr_mask_label: "ماسک TLS / SNI سفارشی", pr_mask_hint: "فقط در لینک‌ها (پارامتر mask) اعمال می‌شود.",
+                    pr_region_label: "منطقه اجرای ورکر (Smart Placement)", pr_region_hint: "نیاز به cfAccountId + cfApiToken + cfWorkerName دارد. smart = جای‌گذاری هوشمند.",
+
                     adv_upstream_title: "آپ‌استریم VLESS", adv_upstream_badge: "Sing-Box / Clash",
                     adv_upstream_desc1: "<strong>این بخش چیکار میکنه؟</strong><br>یه سرور رایگان VLESS (مثلاً از سایت‌هایی مثل RaceVPN یا SSHMax) به پنل معرفی می‌کنی تا تمام ترافیکت از اون سوراخ رد بشه. یعنی IP خروجیت میشه IP اون سرور.",
                     adv_upstream_desc2: "<strong>چرا لازمه؟</strong><br>بعضی وقتا به IP یه کشور خاص (مثلاً آلمان یا آمریکا) نیاز داری ولی نمی‌خوای سرور بخری. با این بخش می‌تونی رایگان از IP اون کشور استفاده کنی.",
@@ -2969,6 +3177,32 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
               checkVersionPopup();
           });
 
+          const FRAG_UI_PRESETS = { mci:{length:'10-30',interval:'2-5'}, irancell:{length:'100-200',interval:'5-10'}, rightel:{length:'50-100',interval:'2-5'}, tci:{length:'50-200',interval:'1-3'}, gaming:{length:'200-3000',interval:'1-2'}, custom:null };
+          function setFragIsp(val, silent) {
+              const hidden = document.getElementById('cfg-fragment-isp');
+              if (hidden) hidden.value = val;
+              document.querySelectorAll('input[name="frag-pill"]').forEach(r => { r.checked = (r.value === val); });
+              const p = FRAG_UI_PRESETS[val];
+              const lenEl = document.getElementById('cfg-fragment-length');
+              const itvEl = document.getElementById('cfg-fragment-interval');
+              if (lenEl) lenEl.placeholder = p ? p.length : '1-1';
+              if (itvEl) itvEl.placeholder = p ? p.interval : '1-5';
+              if (!silent) {
+                  if (p) {
+                      if (lenEl) lenEl.value = p.length;
+                      if (itvEl) itvEl.value = p.interval;
+                      const en = document.getElementById('cfg-fragment-enabled');
+                      if (en) en.checked = true;
+                  } else {
+                      if (lenEl) lenEl.value = '';
+                      if (itvEl) itvEl.value = '';
+                  }
+              }
+          }
+          function syncFragPills() {
+              const hidden = document.getElementById('cfg-fragment-isp');
+              setFragIsp((hidden && hidden.value) || 'mci', true);
+          }
           function applyLang() {
               document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr'; document.documentElement.lang = lang;
               document.getElementById('lang-toggle').innerText = lang === 'fa' ? 'EN' : 'فا';
@@ -2992,6 +3226,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                       el.placeholder = i18n[lang][key];
                   }
               });
+              if (typeof syncCleanIpModeUi === 'function') syncCleanIpModeUi();
               const gbUnit = i18n[lang]?.ov_gb_unit || 'GB';
               ['ov-total-traffic','ov-today-traffic'].forEach(id => {
                   const el = document.getElementById(id);
@@ -3438,7 +3673,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
               const payload = {
                   mode: el('cfg-proto').value, socketPorts: Array.from(el('cfg-port').selectedOptions).map(o=>o.value).join(','), deviceId: el('cfg-uuid').value,
                   apiRoute: el('cfg-path').value, masterKey: el('cfg-pass').value, agent: el('cfg-fp').value,
-                   resolveIp: el('cfg-dns').value, customDns: el('cfg-custom-dns').value ? el('cfg-custom-dns').value : 'https://cloudflare-dns.com/dns-query', cleanIps: el('cfg-ips').value, maintenanceHost: el('cfg-fake') ? el('cfg-fake').value : '', backupRelay: el('cfg-relay').value, customRouting: el('cfg-custom-routing') ? el('cfg-custom-routing').value : '', upstreamUri: el('cfg-upstream') ? el('cfg-upstream').value.trim() : '', nat64Prefix: el('cfg-nat64') ? el('cfg-nat64').value : '', enableDirectConfigs: el('cfg-direct-configs') ? el('cfg-direct-configs').checked : false, fragmentEnabled: el('cfg-fragment-enabled') ? el('cfg-fragment-enabled').checked : false, fragmentIsp: el('cfg-fragment-isp') ? el('cfg-fragment-isp').value : 'mci', fragmentLength: el('cfg-fragment-length') ? el('cfg-fragment-length').value.trim() : '', fragmentInterval: el('cfg-fragment-interval') ? el('cfg-fragment-interval').value.trim() : '', patternihaFrag: el('cfg-patterniha-frag') ? el('cfg-patterniha-frag').value.trim() : '', cipherSuites: el('cfg-cs') ? el('cfg-cs').value.trim() : '', tlsMask: el('cfg-tls-mask') ? el('cfg-tls-mask').value.trim() : '', echDomains: el('cfg-ech-domains') ? el('cfg-ech-domains').value.trim() : '', echConfig: el('cfg-ech-config') ? el('cfg-ech-config').value.trim() : '', workerRegion: el('cfg-worker-region') ? el('cfg-worker-region').value.trim().toLowerCase() : '', syncApiKey: el('cf...ey') ? el('cfg-sync-api-key').value.trim() : '', autoUpdate: el('cfg-auto-update') ? el('cfg-auto-update').checked : false, autoUpdateFormat: document.querySelector('input[name="auto-update-format"]:checked')?.value || 'normal',
+                   resolveIp: el('cfg-dns').value, customDns: el('cfg-custom-dns').value ? el('cfg-custom-dns').value : 'https://cloudflare-dns.com/dns-query', cleanIps: el('cfg-ips').value, cleanIpMode: (el('cfg-clean-ip-mode') ? el('cfg-clean-ip-mode').value : 'auto'), cleanIpCount: (el('cfg-clean-ip-count') ? (parseInt(el('cfg-clean-ip-count').value, 10) || 15) : 15), cleanIpTypes: (el('cfg-clean-ip-types') ? el('cfg-clean-ip-types').value : 'ipv4,ipv6,domain'), cleanIpSources: (el('cfg-clean-ip-sources') ? el('cfg-clean-ip-sources').value.trim() : ''), cleanIpDomains: (el('cfg-clean-ip-domains') ? el('cfg-clean-ip-domains').value.trim() : ''), cleanIpAutoRefresh: (el('cfg-clean-ip-refresh') ? (parseInt(el('cfg-clean-ip-refresh').value, 10) || 60) : 60), maintenanceHost: el('cfg-fake') ? el('cfg-fake').value : '', backupRelay: el('cfg-relay').value, customRouting: el('cfg-custom-routing') ? el('cfg-custom-routing').value : '', upstreamUri: el('cfg-upstream') ? el('cfg-upstream').value.trim() : '', nat64Prefix: el('cfg-nat64') ? el('cfg-nat64').value : '', enableDirectConfigs: el('cfg-direct-configs') ? el('cfg-direct-configs').checked : false, fragmentEnabled: el('cfg-fragment-enabled') ? el('cfg-fragment-enabled').checked : false, fragmentIsp: el('cfg-fragment-isp') ? el('cfg-fragment-isp').value : 'mci', fragmentLength: el('cfg-fragment-length') ? el('cfg-fragment-length').value.trim() : '', fragmentInterval: el('cfg-fragment-interval') ? el('cfg-fragment-interval').value.trim() : '', patternihaFrag: el('cfg-patterniha-frag') ? el('cfg-patterniha-frag').value.trim() : '', cipherSuites: el('cfg-cs') ? el('cfg-cs').value.trim() : '', tlsMask: el('cfg-tls-mask') ? el('cfg-tls-mask').value.trim() : '', echDomains: el('cfg-ech-domains') ? el('cfg-ech-domains').value.trim() : '', echConfig: el('cfg-ech-config') ? el('cfg-ech-config').value.trim() : '', workerRegion: el('cfg-worker-region') ? el('cfg-worker-region').value.trim().toLowerCase() : '', syncApiKey: el('cf...ey') ? el('cfg-sync-api-key').value.trim() : '', autoUpdate: el('cfg-auto-update') ? el('cfg-auto-update').checked : false, autoUpdateFormat: document.querySelector('input[name="auto-update-format"]:checked')?.value || 'normal',
                    enableOpt1: el('cfg-tfo').checked, enableOpt2: el('cfg-ech').checked,
                    tgToken: el('cfg-tg-token').value, tgChatId: el('cfg-tg-chat').value, tgAdminId: el('cfg-tg-admin').value,
                   cfAccountId: el('cfg-cf-acc').value, cfApiToken: el('cfg-cf-token').value,
@@ -3478,6 +3713,13 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                       mapId('cfg-dns', conf.resolveIp);
                       mapId('cfg-custom-dns', conf.customDns);
                       mapId('cfg-ips', conf.cleanIps);
+                      mapId('cfg-clean-ip-mode', conf.cleanIpMode || 'auto');
+                      mapId('cfg-clean-ip-count', conf.cleanIpCount || 15);
+                      mapId('cfg-clean-ip-refresh', conf.cleanIpAutoRefresh || 60);
+                      mapId('cfg-clean-ip-sources', conf.cleanIpSources || '');
+                      mapId('cfg-clean-ip-domains', conf.cleanIpDomains || '');
+                      setCleanIpTypes(conf.cleanIpTypes || 'ipv4,ipv6,domain');
+                      syncCleanIpModeUi();
                       mapId('cfg-fake', conf.maintenanceHost);
                       mapId('cfg-relay', 'cfg-custom-routing', conf.backupRelay);
                       mapId('cfg-custom-routing', conf.customRouting);
@@ -3498,7 +3740,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                       if (conf.isPaused !== undefined) document.getElementById('cfg-pause').checked = conf.isPaused;
                       if (conf.silentAlerts !== undefined) document.getElementById('cfg-silent').checked = conf.silentAlerts;
                       mapId('cfg-nat64', conf.nat64Prefix);
-                      if (conf.enableDirectConfigs !== undefined && document.getElementById('cfg-direct-configs')) document.getElementById('cfg-direct-configs').checked = conf.enableDirectConfigs; if (conf.fragmentEnabled !== undefined && document.getElementById('cfg-fragment-enabled')) document.getElementById('cfg-fragment-enabled').checked = conf.fragmentEnabled; if (conf.fragmentIsp !== undefined && document.getElementById('cfg-fragment-isp')) document.getElementById('cfg-fragment-isp').value = conf.fragmentIsp; if (conf.fragmentLength !== undefined && document.getElementById('cfg-fragment-length')) document.getElementById('cfg-fragment-length').value = conf.fragmentLength; if (conf.fragmentInterval !== undefined && document.getElementById('cfg-fragment-interval')) document.getElementById('cfg-fragment-interval').value = conf.fragmentInterval; [['cfg-patterniha-frag','patternihaFrag'],['cfg-cs','cipherSuites'],['cfg-tls-mask','tlsMask'],['cfg-ech-domains','echDomains'],['cfg-ech-config','echConfig'],['cfg-worker-region','workerRegion']].forEach(([id,k])=>{const e=document.getElementById(id); if(e && conf[k]!==undefined) e.value=conf[k]||'';});
+                      if (conf.enableDirectConfigs !== undefined && document.getElementById('cfg-direct-configs')) document.getElementById('cfg-direct-configs').checked = conf.enableDirectConfigs; if (conf.fragmentEnabled !== undefined && document.getElementById('cfg-fragment-enabled')) document.getElementById('cfg-fragment-enabled').checked = conf.fragmentEnabled; if (conf.fragmentIsp !== undefined && document.getElementById('cfg-fragment-isp')) document.getElementById('cfg-fragment-isp').value = conf.fragmentIsp; if (conf.fragmentLength !== undefined && document.getElementById('cfg-fragment-length')) document.getElementById('cfg-fragment-length').value = conf.fragmentLength; if (conf.fragmentInterval !== undefined && document.getElementById('cfg-fragment-interval')) document.getElementById('cfg-fragment-interval').value = conf.fragmentInterval; [['cfg-patterniha-frag','patternihaFrag'],['cfg-cs','cipherSuites'],['cfg-tls-mask','tlsMask'],['cfg-ech-domains','echDomains'],['cfg-ech-config','echConfig'],['cfg-worker-region','workerRegion']].forEach(([id,k])=>{const e=document.getElementById(id); if(e && conf[k]!==undefined) e.value=conf[k]||'';}); if(window.syncFragPills)syncFragPills();
                       if (document.getElementById('cfg-sync-api-key')) document.getElementById('cfg-sync-api-key').value = conf.syncApiKey || '';
                       if (conf.autoUpdate !== undefined && document.getElementById('cfg-auto-update')) {
                           document.getElementById('cfg-auto-update').checked = conf.autoUpdate;
@@ -3628,13 +3870,20 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                       document.getElementById('cfg-dns').value = conf.resolveIp || '';
                       document.getElementById('cfg-custom-dns').value = conf.customDns || 'https://cloudflare-dns.com/dns-query';
                       document.getElementById('cfg-ips').value = conf.cleanIps || '';
+                      if (document.getElementById('cfg-clean-ip-mode')) document.getElementById('cfg-clean-ip-mode').value = conf.cleanIpMode || 'auto';
+                      if (document.getElementById('cfg-clean-ip-count')) document.getElementById('cfg-clean-ip-count').value = conf.cleanIpCount || 15;
+                      if (document.getElementById('cfg-clean-ip-refresh')) document.getElementById('cfg-clean-ip-refresh').value = String(conf.cleanIpAutoRefresh || 60);
+                      if (document.getElementById('cfg-clean-ip-sources')) document.getElementById('cfg-clean-ip-sources').value = conf.cleanIpSources || '';
+                      if (document.getElementById('cfg-clean-ip-domains')) document.getElementById('cfg-clean-ip-domains').value = conf.cleanIpDomains || '';
+                      if (typeof setCleanIpTypes === 'function') setCleanIpTypes(conf.cleanIpTypes || 'ipv4,ipv6,domain');
+                      if (typeof syncCleanIpModeUi === 'function') syncCleanIpModeUi();
                       if(document.getElementById('cfg-custom-routing')) document.getElementById('cfg-custom-routing').value = conf.customRouting || '';
                       if(document.getElementById('cfg-upstream')) document.getElementById('cfg-upstream').value = conf.upstreamUri || '';
 
                       if (document.getElementById('cfg-fake')) document.getElementById('cfg-fake').value = conf.maintenanceHost || '';
                        document.getElementById('cfg-relay').value = conf.backupRelay || '';
                        if (document.getElementById('cfg-nat64')) document.getElementById('cfg-nat64').value = conf.nat64Prefix || '';
-                       if (document.getElementById('cfg-direct-configs')) document.getElementById('cfg-direct-configs').checked = conf.enableDirectConfigs || false; if (document.getElementById('cfg-fragment-enabled')) document.getElementById('cfg-fragment-enabled').checked = conf.fragmentEnabled || false; if (document.getElementById('cfg-fragment-isp')) document.getElementById('cfg-fragment-isp').value = conf.fragmentIsp || 'mci'; if (document.getElementById('cfg-fragment-length')) document.getElementById('cfg-fragment-length').value = conf.fragmentLength || ''; if (document.getElementById('cfg-fragment-interval')) document.getElementById('cfg-fragment-interval').value = conf.fragmentInterval || ''; [['cfg-patterniha-frag','patternihaFrag'],['cfg-cs','cipherSuites'],['cfg-tls-mask','tlsMask'],['cfg-ech-domains','echDomains'],['cfg-ech-config','echConfig'],['cfg-worker-region','workerRegion']].forEach(([id,k])=>{const e=document.getElementById(id); if(e) e.value=conf[k]||'';});
+                       if (document.getElementById('cfg-direct-configs')) document.getElementById('cfg-direct-configs').checked = conf.enableDirectConfigs || false; if (document.getElementById('cfg-fragment-enabled')) document.getElementById('cfg-fragment-enabled').checked = conf.fragmentEnabled || false; if (document.getElementById('cfg-fragment-isp')) document.getElementById('cfg-fragment-isp').value = conf.fragmentIsp || 'mci'; if (document.getElementById('cfg-fragment-length')) document.getElementById('cfg-fragment-length').value = conf.fragmentLength || ''; if (document.getElementById('cfg-fragment-interval')) document.getElementById('cfg-fragment-interval').value = conf.fragmentInterval || ''; [['cfg-patterniha-frag','patternihaFrag'],['cfg-cs','cipherSuites'],['cfg-tls-mask','tlsMask'],['cfg-ech-domains','echDomains'],['cfg-ech-config','echConfig'],['cfg-worker-region','workerRegion']].forEach(([id,k])=>{const e=document.getElementById(id); if(e) e.value=conf[k]||'';}); if(window.syncFragPills)syncFragPills();
                        if (document.getElementById('cfg-sync-api-key')) document.getElementById('cfg-sync-api-key').value = conf.syncApiKey || '';
                        if (document.getElementById('cfg-auto-update')) {
                            document.getElementById('cfg-auto-update').checked = conf.autoUpdate || false;
@@ -3779,7 +4028,7 @@ proxyip.cmliussss.net" class="w-full px-4 py-3 rounded-xl border border-slate-20
                   config: {
                       mode: el('cfg-proto').value, socketPorts: Array.from(el('cfg-port').selectedOptions).map(o=>o.value).join(','), deviceId: el('cfg-uuid').value,
                       apiRoute: el('cfg-path').value, masterKey: el('cfg-pass').value, agent: el('cfg-fp').value,
-                      resolveIp: el('cfg-dns').value, customDns: el('cfg-custom-dns') ? el('cfg-custom-dns').value : 'https://cloudflare-dns.com/dns-query', cleanIps: el('cfg-ips').value, maintenanceHost: el('cfg-fake') ? el('cfg-fake').value : '', backupRelay: el('cfg-relay').value, customRouting: el('cfg-custom-routing') ? el('cfg-custom-routing').value : '', upstreamUri: el('cfg-upstream') ? el('cfg-upstream').value.trim() : '', nat64Prefix: el('cfg-nat64') ? el('cfg-nat64').value : '', enableDirectConfigs: el('cfg-direct-configs') ? el('cfg-direct-configs').checked : false, fragmentEnabled: el('cfg-fragment-enabled') ? el('cfg-fragment-enabled').checked : false, fragmentIsp: el('cfg-fragment-isp') ? el('cfg-fragment-isp').value : 'mci', fragmentLength: el('cfg-fragment-length') ? el('cfg-fragment-length').value.trim() : '', fragmentInterval: el('cfg-fragment-interval') ? el('cfg-fragment-interval').value.trim() : '', patternihaFrag: el('cfg-patterniha-frag') ? el('cfg-patterniha-frag').value.trim() : '', cipherSuites: el('cfg-cs') ? el('cfg-cs').value.trim() : '', tlsMask: el('cfg-tls-mask') ? el('cfg-tls-mask').value.trim() : '', echDomains: el('cfg-ech-domains') ? el('cfg-ech-domains').value.trim() : '', echConfig: el('cfg-ech-config') ? el('cfg-ech-config').value.trim() : '', workerRegion: el('cfg-worker-region') ? el('cfg-worker-region').value.trim().toLowerCase() : '', syncApiKey: el('cfg-sync-api-key') ? el('cfg-sync-api-key').value.trim() : '', autoUpdate: el('cfg-auto-update') ? el('cfg-auto-update').checked : false, autoUpdateFormat: document.querySelector('input[name="auto-update-format"]:checked')?.value || 'normal',
+                      resolveIp: el('cfg-dns').value, customDns: el('cfg-custom-dns') ? el('cfg-custom-dns').value : 'https://cloudflare-dns.com/dns-query', cleanIps: el('cfg-ips').value, cleanIpMode: (el('cfg-clean-ip-mode') ? el('cfg-clean-ip-mode').value : 'auto'), cleanIpCount: (el('cfg-clean-ip-count') ? (parseInt(el('cfg-clean-ip-count').value, 10) || 15) : 15), cleanIpTypes: (el('cfg-clean-ip-types') ? el('cfg-clean-ip-types').value : 'ipv4,ipv6,domain'), cleanIpSources: (el('cfg-clean-ip-sources') ? el('cfg-clean-ip-sources').value.trim() : ''), cleanIpDomains: (el('cfg-clean-ip-domains') ? el('cfg-clean-ip-domains').value.trim() : ''), cleanIpAutoRefresh: (el('cfg-clean-ip-refresh') ? (parseInt(el('cfg-clean-ip-refresh').value, 10) || 60) : 60), maintenanceHost: el('cfg-fake') ? el('cfg-fake').value : '', backupRelay: el('cfg-relay').value, customRouting: el('cfg-custom-routing') ? el('cfg-custom-routing').value : '', upstreamUri: el('cfg-upstream') ? el('cfg-upstream').value.trim() : '', nat64Prefix: el('cfg-nat64') ? el('cfg-nat64').value : '', enableDirectConfigs: el('cfg-direct-configs') ? el('cfg-direct-configs').checked : false, fragmentEnabled: el('cfg-fragment-enabled') ? el('cfg-fragment-enabled').checked : false, fragmentIsp: el('cfg-fragment-isp') ? el('cfg-fragment-isp').value : 'mci', fragmentLength: el('cfg-fragment-length') ? el('cfg-fragment-length').value.trim() : '', fragmentInterval: el('cfg-fragment-interval') ? el('cfg-fragment-interval').value.trim() : '', patternihaFrag: el('cfg-patterniha-frag') ? el('cfg-patterniha-frag').value.trim() : '', cipherSuites: el('cfg-cs') ? el('cfg-cs').value.trim() : '', tlsMask: el('cfg-tls-mask') ? el('cfg-tls-mask').value.trim() : '', echDomains: el('cfg-ech-domains') ? el('cfg-ech-domains').value.trim() : '', echConfig: el('cfg-ech-config') ? el('cfg-ech-config').value.trim() : '', workerRegion: el('cfg-worker-region') ? el('cfg-worker-region').value.trim().toLowerCase() : '', syncApiKey: el('cfg-sync-api-key') ? el('cfg-sync-api-key').value.trim() : '', autoUpdate: el('cfg-auto-update') ? el('cfg-auto-update').checked : false, autoUpdateFormat: document.querySelector('input[name="auto-update-format"]:checked')?.value || 'normal',
                                             enableOpt1: el('cfg-tfo').checked, enableOpt2: el('cfg-ech').checked,
                                             tgToken: el('cfg-tg-token').value, tgChatId: el('cfg-tg-chat').value, tgAdminId: el('cfg-tg-admin').value,
                                             cfAccountId: el('cfg-cf-acc').value, cfApiToken: el('cfg-cf-token').value,
@@ -4877,7 +5126,121 @@ function buildPortCheckboxes(wrapId, selectedPorts) {
               if (btn) btn.innerText = origText;
           }
 
+          function getCleanIpTypes() {
+              return ['ipv4', 'ipv6', 'domain'].filter(t => document.getElementById('cfg-clean-ip-type-' + t)?.checked);
+          }
+          function syncCleanIpTypes(enforce) {
+              let types = getCleanIpTypes();
+              if (types.length === 0) {
+                  types = ['ipv4'];
+                  const el = document.getElementById('cfg-clean-ip-type-ipv4');
+                  if (el) el.checked = true;
+              }
+              const hidden = document.getElementById('cfg-clean-ip-types');
+              if (hidden) hidden.value = types.join(',');
+          }
+          function setCleanIpTypes(csv) {
+              const list = String(csv || 'ipv4,ipv6,domain').toLowerCase().split(/[\s,;+]+/).filter(Boolean);
+              ['ipv4', 'ipv6', 'domain'].forEach(t => {
+                  const el = document.getElementById('cfg-clean-ip-type-' + t);
+                  if (el) el.checked = list.includes(t) || list.includes('all') || list.includes('mixed');
+              });
+              syncCleanIpTypes();
+          }
+          function syncCleanIpModeUi() {
+              const mode = document.getElementById('cfg-clean-ip-mode')?.value || 'auto';
+              const hint = document.getElementById('clean-ip-mode-hint');
+              const key = 'cip_hint_' + (mode === 'manual' ? 'manual' : mode === 'dynamic' ? 'dynamic' : 'auto');
+              if (hint && i18n[lang] && i18n[lang][key]) hint.innerText = i18n[lang][key];
+          }
+          function getCleanIpFormConfig() {
+              const types = getCleanIpTypes();
+              return {
+                  mode: document.getElementById('cfg-clean-ip-mode')?.value || 'auto',
+                  count: parseInt(document.getElementById('cfg-clean-ip-count')?.value || '15', 10) || 15,
+                  refresh: parseInt(document.getElementById('cfg-clean-ip-refresh')?.value || '60', 10) || 60,
+                  types: (types.length ? types : ['ipv4']).join(','),
+                  sources: document.getElementById('cfg-clean-ip-sources')?.value.trim() || '',
+                  domains: document.getElementById('cfg-clean-ip-domains')?.value.trim() || ''
+              };
+          }
           async function resolveSmartCleanIps() {
+              const btn = document.getElementById('btn-resolve-smart-ips');
+              const status = document.getElementById('clean-ip-status');
+              const ta = document.getElementById('cfg-ips');
+              const tr = k => (i18n[lang] && i18n[lang][k]) || k;
+              const orig = btn ? btn.innerHTML : '';
+              if (btn) btn.disabled = true;
+              if (status) status.innerText = tr('cip_finding');
+              try {
+                  const cfg = getCleanIpFormConfig();
+                  const res = await fetch(baseRoute + '/api/clean-ips', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify(Object.assign({ key: sessionKey, action: 'resolve', force: true, manual: ta?.value || '' }, cfg))
+                  });
+                  const data = await res.json().catch(() => ({}));
+                  if (res.ok && data.success && Array.isArray(data.picked) && data.picked.length > 0) {
+                      if (ta) {
+                          ta.value = data.picked.join('\n');
+                          ta.dispatchEvent(new Event('input'));
+                          ta.dispatchEvent(new Event('change'));
+                      }
+                      const pool = data.pool || {};
+                      const msg = tr('cip_found').replace('{n}', data.picked.length) + ' — ' + tr('cip_status_pool').replace('{v4}', pool.ipv4 || 0).replace('{v6}', pool.ipv6 || 0).replace('{dom}', pool.domain || 0) + (pool.resolved ? ' + ' + pool.resolved : '');
+                      if (status) status.innerText = msg;
+                      showToast(msg, 'success');
+                      return;
+                  }
+                  if (status) status.innerText = (data && data.error) ? (tr('cip_failed') + data.error) : tr('cip_no_result');
+                  await resolveSmartCleanIpsLegacy();
+              } catch (err) {
+                  await resolveSmartCleanIpsLegacy();
+              } finally {
+                  if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+              }
+          }
+          async function scanCleanIps() {
+              const btn = document.getElementById('btn-scan-clean-ips');
+              const status = document.getElementById('clean-ip-status');
+              const ta = document.getElementById('cfg-ips');
+              const tr = (k, d) => (i18n[lang] && i18n[lang][k]) || d || k;
+              if (!ta) return;
+              const lines = (ta.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+              if (!lines.length) { if (status) status.innerText = tr('cip_no_ips'); showToast(tr('cip_no_ips'), 'error'); return; }
+              const orig = btn ? btn.innerHTML : '';
+              if (btn) btn.disabled = true;
+              if (status) status.innerText = tr('cip_scanning');
+              try {
+                  const res = await fetch(baseRoute + '/api/clean-ips', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ key: sessionKey, action: 'scan', ips: lines.slice(0, 30) })
+                  });
+                  const data = await res.json().catch(() => ({}));
+                  if (!res.ok || !data.success) throw new Error((data && data.error) || 'scan failed');
+                  const map = {};
+                  (data.results || []).forEach(r => { map[String(r.ip).split('#')[0].trim().toLowerCase()] = r; });
+                  const rank = line => { const h = map[line.split('#')[0].trim().toLowerCase()]; return !h ? 1 : (h.ok ? 0 : 2); };
+                  const sorted = lines.slice().sort((a, b) => {
+                      const ra = rank(a), rb = rank(b);
+                      if (ra !== rb) return ra - rb;
+                      const ha = map[a.split('#')[0].trim().toLowerCase()], hb = map[b.split('#')[0].trim().toLowerCase()];
+                      return ((ha && ha.ok ? ha.ms : 99999) - (hb && hb.ok ? hb.ms : 99999));
+                  });
+                  ta.value = sorted.join('\n');
+                  ta.dispatchEvent(new Event('input'));
+                  const msg = tr('cip_scan_done').replace('{ok}', data.ok || 0).replace('{total}', data.total || lines.length);
+                  if (status) status.innerText = msg;
+                  showToast(msg, (data.ok || 0) > 0 ? 'success' : 'error');
+              } catch (err) {
+                  if (status) status.innerText = tr('cip_failed') + (err.message || '');
+                  showToast(tr('cip_failed') + (err.message || ''), 'error');
+              } finally {
+                  if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+              }
+          }
+          async function resolveSmartCleanIpsLegacy() {
               const btn = document.getElementById('btn-resolve-smart-ips');
               const origText = btn.innerHTML;
               btn.disabled = true;
